@@ -1,0 +1,27 @@
+
+{
+  "manifest_version": 3,
+  "name": "Website Lock",
+  "version": "1.0.0",
+  "description": "Protect websites with a master password.",
+
+  "permissions": [
+    "storage",
+    "tabs",
+    "webNavigation"
+  ],
+
+  "host_permissions": [
+    "http://*/*",
+    "https://*/*"
+  ],
+
+  "background": {
+    "service_worker": "background.js"
+  },
+
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Website Lock"
+  }
+}

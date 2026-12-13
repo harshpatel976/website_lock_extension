@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Set up fingerprint</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="enroll-page">
+    <main class="enroll-box">
+        <h1>Set up fingerprint</h1>
+        <p class="hint">Enter your master password, then scan your fingerprint when your device asks.</p>
+
+        <input type="password" id="enrollPassword" placeholder="Master password" aria-label="Master password" autofocus>
+        <button id="enrollButton">Enable fingerprint</button>
+
+        <p id="enrollMessage" role="status"></p>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="enroll.js"></script>
+</body>
+</html>

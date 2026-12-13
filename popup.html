@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Website Lock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="popup">
+
+    <h2>Website Lock 🔒</h2>
+
+    <div id="setupSection">
+        <h3>Set Master Password</h3>
+
+        <input
+            type="password"
+            id="masterPassword"
+            placeholder="Enter master password"
+        >
+
+        <button id="setPassword">
+            Set Password
+        </button>
+    </div>
+
+    <div id="fingerprintSection" hidden>
+        <h3>Fingerprint</h3>
+        <p class="fp-status" id="fpStatus"></p>
+        <button id="fpSetup">Set up fingerprint</button>
+        <button id="fpRemove" class="ghost" hidden>Remove</button>
+    </div>
+
+    <hr>
+
+    <h3>Add Website</h3>
+
+    <input
+        type="text"
+        id="websiteInput"
+        placeholder="example.com"
+    >
+
+    <button id="addWebsite">
+        Add Website
+    </button>
+
+    <h3>Locked Websites</h3>
+
+    <ul id="websiteList"></ul>
+
+    <p id="message"></p>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+
+</body>
+</html>

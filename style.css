@@ -1,0 +1,538 @@
+/* =========================
+   Website Lock — minimal web theme
+========================= */
+
+:root {
+    --bg: #0b0b0d;
+    --card: #131316;
+    --line: #2a2a2f;
+    --text: #ececee;
+    --muted: #8d8d95;
+    --silk: #e8e8ea;
+    --red: #d7263d;
+    --red-hover: #ef3a50;
+}
+
+/* ---------- Lock page ---------- */
+
+.lock-page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    background: #060607;
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+/* ----- Live background (two images cross-fading) ----- */
+
+.bg {
+    position: fixed;
+    inset: -6%;
+    z-index: 0;
+    pointer-events: none;
+    transform: translate(calc(var(--px, 0) * -22px), calc(var(--py, 0) * -14px));
+    transition: transform 0.25s ease-out;
+}
+
+.bg-layer {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    background-repeat: no-repeat;
+    background-position: var(--pos, 0% 40%);
+    background-size: var(--size, auto 130%);
+    transition: opacity 1.8s ease-in-out;
+    animation: drift 22s ease-in-out infinite alternate;
+}
+
+.bg-layer.on { opacity: 1; }
+
+.bg-layer[data-scene="suit"] { background-image: url("images/suit.webp"); --pos: 0% 50%;  --size: auto 135%; }
+.bg-layer[data-scene="duo"]  { background-image: url("images/duo.webp");  --pos: 0% 35%;  --size: auto 130%; }
+
+@keyframes drift {
+    from { transform: scale(1)    translate(0, 0); }
+    to   { transform: scale(1.08) translate(-1.5%, -1%); }
+}
+
+/* darken for legibility + soft vignette */
+.shade {
+    position: fixed;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background:
+        radial-gradient(ellipse at 50% 35%, rgba(0, 0, 0, 0.15), rgba(0, 0, 0, 0.7) 85%),
+        linear-gradient(rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.35));
+}
+
+.flash {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 30%, rgba(255, 255, 255, 0.55), rgba(215, 38, 61, 0.25) 50%, transparent 75%);
+}
+
+/* ----- Hanging unit ----- */
+
+.hang {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0;
+    rotate: var(--tilt, 0deg);
+    transition: rotate 0.35s ease-out;
+    animation:
+        webDrop 1.1s cubic-bezier(0.2, 0.8, 0.3, 1.12) both,
+        sway 7s ease-in-out 1.1s infinite;
+}
+
+@keyframes webDrop {
+    from { transform: translateY(-110vh); }
+    to   { transform: translateY(0); }
+}
+
+@keyframes sway {
+    0%, 100% { transform: rotate(-0.8deg); }
+    50%      { transform: rotate(0.8deg); }
+}
+
+.thread {
+    width: 2px;
+    height: calc(var(--len) / 2);
+    background: linear-gradient(var(--silk), rgba(232, 232, 234, 0.75));
+    box-shadow: 0 0 6px rgba(255, 255, 255, 0.25);
+}
+
+.thread-top { transform-origin: 50% 0; }
+
+.dangle {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transform-origin: 50% 0;
+}
+
+/* Spider-Man hangs from the thread, head dipping into the card */
+
+.hero {
+    position: relative;
+    z-index: 2;
+    width: 150px;
+    height: auto;
+    margin-bottom: -54px;
+    /* thread meets his feet at 57.7% of the image width */
+    transform: translateX(-7.7%);
+    transform-origin: 57.7% 0;
+    cursor: pointer;
+    filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.6));
+    user-select: none;
+    -webkit-user-drag: none;
+}
+
+.hero.wiggle {
+    animation: wiggle 0.9s ease-in-out;
+}
+
+@keyframes wiggle {
+    0%, 100% { rotate: 0deg; }
+    20% { rotate: 14deg; }
+    45% { rotate: -11deg; }
+    70% { rotate: 6deg; }
+}
+
+/* ----- Card ----- */
+
+.card {
+    position: relative;
+    box-sizing: border-box;
+    width: min(320px, calc(100vw - 40px));
+    padding: 62px 26px 24px;
+    background: rgba(12, 12, 15, 0.74);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.6);
+}
+
+.card h1 {
+    margin: 0 0 6px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+}
+
+.card .site {
+    margin: 0 0 22px;
+    color: #b6b6bd;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.card input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background: rgba(0, 0, 0, 0.55);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.card input::placeholder { color: #7b7b84; }
+.card input:focus { border-color: var(--silk); }
+
+.card button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--red);
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.card button:hover { background: var(--red-hover); }
+.card button:disabled { opacity: 0.55; cursor: not-allowed; }
+
+.card button:focus-visible,
+.card input:focus-visible {
+    outline: 2px solid var(--silk);
+    outline-offset: 2px;
+}
+
+#errorMessage {
+    min-height: 18px;
+    margin: 12px 0 0;
+    color: #ff6b7d;
+    font-size: 13px;
+}
+
+.card.shake { animation: shake 0.4s ease; }
+
+@keyframes shake {
+    20% { transform: translateX(-7px); }
+    40% { transform: translateX(6px); }
+    60% { transform: translateX(-4px); }
+    80% { transform: translateX(2px); }
+}
+
+/* ----- Cut the web ----- */
+
+.slash {
+    position: absolute;
+    z-index: 4;
+    top: calc(var(--len) / 2);
+    left: 50%;
+    width: 52px;
+    height: 2px;
+    margin-left: -26px;
+    background: #fff;
+    box-shadow: 0 0 12px #fff;
+    opacity: 0;
+    transform: rotate(-35deg) scaleX(0);
+}
+
+.hang.cut { animation: none; rotate: 0deg; }
+
+.hang.cut .slash      { animation: slash 0.3s ease-out forwards; }
+.hang.cut .thread-top { animation: snapUp 0.4s ease-in 0.1s forwards; }
+.hang.cut .dangle     { animation: fall 0.9s cubic-bezier(0.55, 0, 1, 0.7) 0.15s forwards; }
+
+.cut-scene .flash { animation: flash 0.7s ease-out 0.1s; }
+.cut-scene .bg    { transform: scale(1.06); transition: transform 1.2s ease-out; }
+
+@keyframes slash {
+    0%   { opacity: 1; transform: rotate(-35deg) scaleX(0); }
+    60%  { opacity: 1; transform: rotate(-35deg) scaleX(1); }
+    100% { opacity: 0; transform: rotate(-35deg) scaleX(1); }
+}
+
+@keyframes snapUp { to { transform: scaleY(0); } }
+
+@keyframes fall {
+    to {
+        transform: translateY(115vh) rotate(9deg);
+        opacity: 0;
+    }
+}
+
+@keyframes flash {
+    0%   { opacity: 0; }
+    25%  { opacity: 1; }
+    100% { opacity: 0; }
+}
+
+/* ----- Fingerprint button ----- */
+
+.card .fp {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    font-weight: 500;
+    color: var(--text);
+}
+
+.card .fp[hidden] { display: none; }
+
+.card .fp:hover { background: rgba(255, 255, 255, 0.08); }
+
+.fp svg { width: 20px; height: 20px; }
+
+.fp.scanning svg {
+    color: #ff6b7d;
+    animation: scanPulse 0.9s ease-in-out infinite;
+}
+
+@keyframes scanPulse {
+    50% { opacity: 0.35; transform: scale(1.12); }
+}
+
+/* ----- Fingerprint-first lock card ----- */
+
+.card .fp-big {
+    display: grid;
+    place-items: center;
+    width: 84px;
+    height: 84px;
+    margin: 4px auto 0;
+    padding: 0;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 50%;
+    color: var(--text);
+    position: relative;
+}
+
+.card .fp-big:hover { background: rgba(255, 255, 255, 0.1); }
+.card .fp-big svg { width: 42px; height: 42px; }
+
+.card .fp-big.scanning {
+    color: #ff6b7d;
+    border-color: var(--red);
+}
+
+.card .fp-big.scanning::after {
+    content: "";
+    position: absolute;
+    inset: -6px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    opacity: 0;
+    animation: ring 1.2s ease-out infinite;
+}
+
+@keyframes ring {
+    from { opacity: 0.8; transform: scale(0.9); }
+    to   { opacity: 0;   transform: scale(1.25); }
+}
+
+.fp-hint { margin: 14px 0 0; color: #d6d6dc; font-size: 13px; }
+.fp-attempts { min-height: 16px; margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+
+#fingerprintView[hidden],
+#unlockForm[hidden] { display: none; }
+
+/* ----- Fingerprint setup page + popup bits ----- */
+
+.enroll-page {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+.enroll-box {
+    box-sizing: border-box;
+    width: min(360px, calc(100vw - 40px));
+    padding: 30px 26px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+}
+
+.enroll-box h1 { margin: 0 0 8px; font-size: 20px; font-weight: 600; }
+.enroll-box .hint { margin: 0 0 18px; color: var(--muted); font-size: 13px; line-height: 1.5; }
+
+.enroll-box input {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    outline: none;
+}
+
+.enroll-box input:focus { border-color: var(--silk); }
+
+.enroll-box button {
+    width: 100%;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--red);
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.enroll-box button:disabled { opacity: 0.55; cursor: not-allowed; }
+.enroll-box #enrollMessage { min-height: 18px; margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+
+.popup .fp-status { margin: 0 0 8px; color: var(--muted); font-size: 12px; }
+.popup #fingerprintSection[hidden],
+.popup #fpRemove[hidden] { display: none; }
+.popup button.ghost {
+    margin-left: 6px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-weight: 400;
+}
+
+/* ---------- Extension popup ---------- */
+
+.popup {
+    width: 310px;
+    padding: 20px;
+    box-sizing: border-box;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Segoe UI", system-ui, -apple-system, Arial, sans-serif;
+}
+
+.popup h2 {
+    margin: 0 0 16px;
+    font-size: 17px;
+    font-weight: 600;
+}
+
+.popup h3 {
+    margin: 16px 0 8px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.popup input {
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 8px;
+    padding: 10px 12px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.popup input:focus {
+    border-color: var(--silk);
+}
+
+.popup button {
+    padding: 8px 12px;
+    background: var(--red);
+    border: 0;
+    border-radius: 8px;
+    color: #fff;
+    font: inherit;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.popup button:hover {
+    background: var(--red-hover);
+}
+
+.popup hr {
+    margin: 16px 0 0;
+    border: 0;
+    border-top: 1px solid var(--line);
+}
+
+.popup ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.popup li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.popup li button {
+    padding: 4px 9px;
+    background: transparent;
+    border: 1px solid var(--line);
+    color: var(--muted);
+    font-weight: 400;
+}
+
+.popup li button:hover {
+    background: transparent;
+    border-color: var(--red);
+    color: #ff6b7d;
+}
+
+.popup #message {
+    min-height: 16px;
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+/* ---------- Reduced motion ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+    .bg-layer,
+    .hang,
+    .card.shake,
+    .fp-big::after,
+    .hero.wiggle {
+        animation: none !important;
+    }
+    .bg { transform: none !important; }
+}

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Website Lock</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="lock-page" id="page">
+
+    <!-- live background -->
+    <div class="bg" aria-hidden="true">
+        <div class="bg-layer on" data-scene="suit"></div>
+        <div class="bg-layer" data-scene="duo"></div>
+    </div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="flash" aria-hidden="true"></div>
+
+    <div class="hang" id="hang" style="--len: clamp(110px, 18vh, 200px);">
+
+        <div class="thread thread-top"></div>
+        <div class="slash" aria-hidden="true"></div>
+
+        <div class="dangle" id="dangle">
+            <div class="thread thread-bottom"></div>
+
+            <img class="hero" id="hero" src="images/hanging.png" alt="" draggable="false">
+
+            <main class="card" id="card">
+                <h1>Locked</h1>
+                <p class="site" id="siteName">This website is protected.</p>
+
+                <!-- Step 1: fingerprint -->
+                <div id="fingerprintView" hidden>
+                    <button type="button" id="fingerprintButton" class="fp-big" aria-label="Scan fingerprint">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+                            <path d="M3.5 11c1-4 4.2-6.5 8.5-6.5s7.5 2.5 8.5 6.5"/>
+                            <path d="M5.5 15c0-4 2.5-6.5 6.5-6.5s6.5 2.5 6.5 6.5c0 2-.3 3.8-1 5.5"/>
+                            <path d="M8.5 14c0-2 1.5-3.5 3.5-3.5s3.5 1.5 3.5 3.5c0 2.5-.5 4.5-1.5 6.5"/>
+                            <path d="M12 12.5v2c0 2-.5 4-1.5 5.5"/>
+                            <path d="M5 20c.8-1.5 1.5-3 1.5-5"/>
+                        </svg>
+                    </button>
+                    <p class="fp-hint" id="fpHint">Scan your fingerprint to unlock</p>
+                    <p class="fp-attempts" id="fpAttempts"></p>
+                </div>
+
+                <!-- Step 2: password (only after 5 failed fingerprint attempts) -->
+                <form id="unlockForm" hidden>
+                    <input
+                        type="password"
+                        id="unlockPassword"
+                        placeholder="Master password"
+                        aria-label="Master password"
+                        required
+                    >
+                    <button type="submit" id="unlockButton">Unlock</button>
+                </form>
+
+                <p id="errorMessage" role="alert"></p>
+            </main>
+        </div>
+
+    </div>
+
+    <script src="shared.js"></script>
+    <script src="lock.js"></script>
+</body>
+</html>
